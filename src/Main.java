@@ -1,48 +1,29 @@
+import entity.Assurance;
+import repository.impl.AssuranceNoSqlRepository;
+import repository.IAssurance;
+import repository.impl.AssuranceRepository;
+
+import java.util.List;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
 
-        Assurance[] assurances = new Assurance[4];
+        AssuranceRepository assuranceRepository = new AssuranceRepository();
 
-        AssuranceAuto assuranceAuto = new AssuranceAuto(
-                "Moussa DIOP",
-                100000,
-                "AD124DK",
-                5,
-                10
-        );
-
-        AssuranceAuto assuranceAuto2 = new AssuranceAuto(
-                "Fatou DIOP",
-                200000,
-                "AD154DK",
-                5,
-                10
-        );
-
-        AssuranceHabitat assuranceHabitat = new AssuranceHabitat(
-                "Moussa DIOP",
-                100000,
-                "DAKAR",
-                250,
-                true
-        );
-        AssuranceHabitat assuranceHabitat2 = new AssuranceHabitat(
-                "Awa FALL",
-                100000,
-                "THIES",
-                250,
-                false
-        );
-    assurances[0] = assuranceAuto;
-    assurances[1] = assuranceAuto2;
-    assurances[2] = assuranceHabitat;
-    assurances[3] = assuranceHabitat2;
-
-    GestionnaireAssurance gestionnaireAssurance = new GestionnaireAssurance();
-    gestionnaireAssurance.afficherInfos(assurances, AssuranceEnum.habitat.label);
+        //assuranceRepository.insertAssurance(new Assurance("Moulaye",10000000));
 
 
+        /*List<Assurance> assurances = assuranceRepository.getAssurances();
+        for (Assurance assurance : assurances) {
+            System.out.println(assurance);
+        }*/
+
+        Assurance assurance =   assuranceRepository.getAssurance(1);
+
+        assurance.setMontant(20000001);
+        assurance.setNomClient("DIOP");
+        assuranceRepository.updateAssurance(assurance);
     }
 }

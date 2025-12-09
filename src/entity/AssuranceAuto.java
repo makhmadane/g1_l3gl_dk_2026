@@ -1,3 +1,5 @@
+package entity;
+
 public  class AssuranceAuto extends Assurance {
 
     private String immat;
@@ -18,12 +20,12 @@ public  class AssuranceAuto extends Assurance {
 
     @Override
     public String getTypeAssurance() {
-        return "Assurance auto";
+        return "entity.Assurance auto";
     }
 
     @Override
     public String toString() {
-        return "AssuranceAuto{" +
+        return "entity.AssuranceAuto{" +
                 "immat='" + immat + '\'' +
                 ", puissance=" + puissance +
                 ", bonusMalus=" + bonusMalus +

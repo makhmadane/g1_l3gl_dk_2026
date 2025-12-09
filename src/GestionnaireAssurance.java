@@ -1,3 +1,5 @@
+import entity.Assurance;
+
 public class GestionnaireAssurance {
 
     public void afficherInfos(Assurance a){
